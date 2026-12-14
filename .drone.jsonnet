@@ -2,15 +2,15 @@ local name = 'games';
 local go = '1.25';
 local nginx = '1.30.7';
 local node = '20';
-local platform = '26.04.10';
+local platform = '26.12.01';
 local python = '3.12-slim-bookworm';
 local publisher_image = 'syncloud/store-publisher:stable-346';
-local distros = ['bookworm', 'buster'];
-local distro_default = 'bookworm';
+local distros = ['trixie', 'bookworm'];
+local distro_default = 'trixie';
 local arch = 'amd64';
 
-local platform_image(distro, arch) =
-  'syncloud/platform-' + distro + '-' + arch + ':' + platform;
+local platform_image(distro) =
+  'syncloud/platform-' + distro + ':' + platform;
 
 [{
   kind: 'pipeline',
@@ -38,7 +38,7 @@ local platform_image(distro, arch) =
   ] + [
     {
       name: 'nginx test ' + distro,
-      image: platform_image(distro, arch),
+      image: platform_image(distro),
       commands: ['./nginx/test.sh'],
     }
     for distro in distros
@@ -67,7 +67,7 @@ local platform_image(distro, arch) =
   ] + [
     {
       name: 'jre test ' + distro,
-      image: platform_image(distro, arch),
+      image: platform_image(distro),
       commands: ['./jre/test.sh'],
     }
     for distro in distros
@@ -82,7 +82,7 @@ local platform_image(distro, arch) =
   ] + [
     {
       name: 'steamcmd test ' + distro,
-      image: platform_image(distro, arch),
+      image: platform_image(distro),
       commands: ['./steamcmd/test.sh'],
     }
     for distro in distros
@@ -97,7 +97,7 @@ local platform_image(distro, arch) =
   ] + [
     {
       name: 'archivers test ' + distro,
-      image: platform_image(distro, arch),
+      image: platform_image(distro),
       commands: ['./archivers/test.sh'],
     }
     for distro in distros
@@ -119,7 +119,7 @@ local platform_image(distro, arch) =
   ] + [
     {
       name: 'cli test ' + distro,
-      image: platform_image(distro, arch),
+      image: platform_image(distro),
       commands: ['./cli/test.sh'],
     }
     for distro in distros
@@ -198,7 +198,7 @@ local platform_image(distro, arch) =
   services: [
     {
       name: name + '.' + distro_default + '.com',
-      image: platform_image(distro_default, arch),
+      image: platform_image(distro_default),
       privileged: true,
       volumes: [
         { name: 'dbus', path: '/var/run/dbus' },

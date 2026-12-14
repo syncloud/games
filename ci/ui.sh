@@ -6,7 +6,7 @@ cd ${DIR}/web/e2e
 npm ci
 PROJECT="${1:-desktop}"
 set +e
-PLAYWRIGHT_DOMAIN=${PLAYWRIGHT_DOMAIN:-bookworm.com} \
+PLAYWRIGHT_DOMAIN=${PLAYWRIGHT_DOMAIN:-trixie.com} \
 PLAYWRIGHT_USER=${PLAYWRIGHT_USER:-user} \
 PLAYWRIGHT_PASSWORD=${PLAYWRIGHT_PASSWORD:-Password1} \
 npx playwright test --project="${PROJECT}"

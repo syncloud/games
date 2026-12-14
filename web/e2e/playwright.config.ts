@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test'
 
-const domain = process.env.PLAYWRIGHT_DOMAIN || 'bookworm.com'
+const domain = process.env.PLAYWRIGHT_DOMAIN || 'trixie.com'
 const baseURL = `https://games.${domain}`
 const storageState = '.auth/state.json'
 
